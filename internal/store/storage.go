@@ -1,19 +1,22 @@
 package store
 
-import "context"
-import "database/sql"
+import (
+	"context"
+	"database/sql"
+)
 
 type Storage struct {
 	Posts interface {
-		Create(context.Context) error
+		Create(context.Context, *Post) error
 	}
 	Users interface {
-		Create(context.Context) error
+		Create(context.Context, *User) error
 	}
 }
 
-func NewPostgresStorage(db *sql.DB) Storage {
+func NewStorage(db *sql.DB) Storage {
 	return Storage{
-
+		Posts: &PostStore{db},
+		Users: &UsersStore{db},
 	}
 }
